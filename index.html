@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>BusineZ Pilot — Business, at Your Fingertips.</title>
+<style>
+:root{--bg:#050505;--panel:#101010;--line:#252525;--text:#f5f6f8;--muted:#92959d;--blue:#438cff;--red:#ff5364;--orange:#ffad45;--green:#39d6a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}
+.shell{display:grid;grid-template-columns:254px 1fr;min-height:100vh}
+.sidebar{background:#090909;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:12px;padding:0 7px 27px}
+.brand-logo{width:54px;height:54px;flex:none;object-fit:contain;filter:drop-shadow(0 5px 13px #39d6a044);border-radius:10px}
+.brand-name{font-weight:800;letter-spacing:.1px;font-size:18px}.brand-name .pilot{color:var(--blue)}
+.tagline{font-size:10px;color:#a0a4ad;letter-spacing:.35px;margin-top:5px}
+.nav-label{font-size:10px;color:#686b72;letter-spacing:1.8px;padding:13px 12px}
+.nav{display:grid;gap:6px}.nav button{border:1px solid transparent;background:transparent;color:#a5a7ad;text-align:left;padding:12px;border-radius:10px;display:flex;align-items:center;gap:12px;transition:.18s}
+.nav button:hover,.nav button.active{background:#151515;color:white;border-color:#292929}.nav button.active{box-shadow:inset 3px 0 var(--blue)}
+.nav-icon{width:20px;text-align:center;color:var(--blue);font-size:16px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding:17px 10px 0;color:#737780;font-size:10px;letter-spacing:.6px}
+main{min-width:0;padding:32px clamp(18px,4vw,54px) 50px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:34px}
+.eyebrow{color:var(--blue);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(26px,3vw,36px);margin:8px 0 6px;letter-spacing:-1px}.sub{color:var(--muted);font-size:13px}
+.status{border:1px solid #244637;background:#0c1712;color:#73dcb4;padding:7px 10px;border-radius:30px;font-size:10px;white-space:nowrap;letter-spacing:.2px}
+.status.offline{border-color:#63303a;background:#1b0d10;color:#ff8290}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0}
+.stat,.panel{background:linear-gradient(145deg,#121212,#0c0c0c);border:1px solid var(--line);border-radius:15px}
+.stat{padding:19px;min-width:0}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{font-size:17px}.stat-value{font-size:27px;font-weight:750;margin-top:17px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat #stat-value{font-size:clamp(18px,1.65vw,25px);letter-spacing:-.035em}.stat-note{font-size:11px;color:#777;margin-top:6px}
+.panel{padding:22px;margin-top:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}.panel h2{font-size:16px;margin:0}.panel p{font-size:12px;color:var(--muted);margin:6px 0 0}
+.primary{border:0;border-radius:9px;padding:11px 15px;color:white;background:var(--blue);font-weight:700;font-size:12px}.primary:hover{filter:brightness(1.12)}.primary:disabled{opacity:.65;cursor:wait}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:600px}th{text-align:left;color:#777;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:600;padding:12px;border-bottom:1px solid var(--line)}td{padding:15px 12px;border-bottom:1px solid #1d1d1d;font-size:12px;color:#ddd}tr:last-child td{border-bottom:0}.pill{padding:5px 8px;border-radius:20px;font-size:10px;background:#142319;color:var(--green)}.pill.low{background:#2a1b0d;color:var(--orange)}.delete{border:1px solid #51252a;background:#1b0d10;color:var(--red);border-radius:7px;padding:6px 9px;font-size:11px}
+.empty{text-align:center;color:#777;padding:36px 12px;font-size:13px}
+.form-grid{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr;gap:10px}.field label{display:block;color:#888;font-size:10px;margin:0 0 7px}.field input{width:100%;background:#080808;border:1px solid #303030;border-radius:8px;padding:11px;color:white;outline:none}.field input:focus{border-color:var(--blue)}
+.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:15px}.sales-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}.sales-stat{background:#0b111b;border:1px solid #1d3554;border-radius:12px;padding:16px}.sales-stat-label{font-size:11px;color:var(--muted)}.sales-stat-value{font-size:23px;font-weight:750;margin-top:9px}.sales-form-grid{display:grid;grid-template-columns:1.5fr .8fr 1fr 1.2fr;gap:10px}.field select{width:100%;background:#080808;border:1px solid #303030;border-radius:8px;padding:11px;color:white;outline:none}.field select:focus{border-color:var(--blue)}.secondary{background:#1b1b1b;border:1px solid #333;color:#ccc;border-radius:9px;padding:10px 14px;font-size:12px}
+.report-columns{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.report-bars{display:grid;gap:15px}.report-bar-row{display:grid;grid-template-columns:85px 1fr auto;align-items:center;gap:12px;font-size:12px}.report-bar-track{height:10px;background:#202020;border-radius:20px;overflow:hidden}.report-bar-fill{height:100%;background:linear-gradient(90deg,var(--blue),#39d6a0);border-radius:20px;min-width:2px}.report-bar-value{color:#ddd;font-variant-numeric:tabular-nums}.report-list{display:grid;gap:0}.report-list-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #202020;font-size:12px}.report-list-item:last-child{border-bottom:0}.report-list-item strong{display:block;color:#eee}.report-list-item small{display:block;color:var(--muted);margin-top:4px}.report-list-value{text-align:right;white-space:nowrap;color:#ddd}.report-inventory{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.report-inventory div{background:#0b111b;border:1px solid #1d3554;border-radius:10px;padding:15px}.report-inventory span{display:block;color:var(--muted);font-size:11px}.report-inventory strong{display:block;margin-top:8px;font-size:18px;overflow-wrap:anywhere}
+.view{display:none}.view.active{display:block}
+ .auth-screen{min-height:100vh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 18% 20%,#17366a88 0,transparent 38%),radial-gradient(ellipse at 85% 85%,#153d3980 0,transparent 34%),linear-gradient(125deg,#05070c 0%,#090e18 48%,#050608 100%);padding:44px 5vw;display:flex;align-items:center;justify-content:center}
+.auth-screen:before,.auth-screen:after{content:"";position:absolute;border:1px solid #4b8dff22;border-radius:50%;width:650px;height:650px;pointer-events:none}.auth-screen:before{top:-390px;right:-100px;box-shadow:0 0 0 55px #438cff08,0 0 0 110px #438cff06}.auth-screen:after{bottom:-520px;left:-170px;width:760px;height:760px}
+.auth-wrap{position:relative;z-index:1;width:min(1200px,100%);display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(28px,6vw,90px);align-items:center}
+.hero-copy{max-width:650px}.hero-logo{width:116px;height:116px;object-fit:contain;filter:drop-shadow(0 10px 32px #438cff77);margin:0 0 25px}.hero-copy h1{font-size:clamp(44px,6.1vw,78px);line-height:.99;letter-spacing:-3px;margin:20px 0}.hero-copy p{color:#b2bac9;line-height:1.85;max-width:570px;font-size:15px}.hero-kicker{display:inline-flex;align-items:center;gap:10px;color:#80b1ff;letter-spacing:2.6px;font-size:11px;font-weight:850}.hero-kicker:before{content:"";width:28px;height:2px;background:#438cff;box-shadow:0 0 12px #438cff}
+.hero-points{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}.hero-points span{border:1px solid #293b56;background:#0b1422;color:#c6d5ec;padding:9px 12px;border-radius:30px;font-size:11px}.creator{margin-top:38px;padding:18px 20px;border:1px solid #31517b;background:linear-gradient(100deg,#12223b,#0b101a);border-radius:13px;display:inline-block;min-width:min(380px,100%);box-shadow:0 10px 35px #0005}.creator-label{display:block;color:#81b4ff;font-size:10px;letter-spacing:2px;font-weight:800;margin-bottom:7px}.creator strong{display:block;color:#fff;font-size:23px;letter-spacing:.2px}.creator small{display:block;color:#aab6c8;margin-top:6px;font-size:11px;letter-spacing:.4px}
+.auth-card{background:linear-gradient(155deg,#151e2c 0%,#0a0e15 70%);border:1px solid #2c405d;border-radius:22px;padding:clamp(23px,3vw,36px);box-shadow:0 28px 90px #0009,0 0 55px #438cff12}.auth-card h2{font-size:27px;letter-spacing:-.6px}.auth-card input{font-size:14px}.auth-step{padding-top:5px}.step-caption{color:#80b1ff;font-size:10px;font-weight:800;letter-spacing:1.7px;margin:12px 0 8px}.auth-hidden{display:none!important}.auth-card .primary{padding:13px 16px;font-size:13px}.auth-card .secondary{margin-top:9px;padding:11px 14px}
+@media(max-width:760px){.auth-wrap{grid-template-columns:1fr}.auth-screen{padding:18px}.hero-logo{width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 8px 22px #438cff55);margin-bottom:20px}.field-label{display:block;color:#9299a6;font-size:10px;letter-spacing:.8px;margin:10px 0 5px}.hero-copy h1{font-size:42px}.sidebar-account{display:block;margin-top:12px;padding:12px 5px 0}.creator{margin-top:25px}.hero-copy p{font-size:13px}}
+
+.customer-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}.customer-stat{background:#0b111b;border:1px solid #1d3554;border-radius:12px;padding:16px}.customer-stat-label{font-size:11px;color:var(--muted)}.customer-stat-value{font-size:23px;font-weight:750;margin-top:9px}.customer-form-grid{display:grid;grid-template-columns:1.2fr 1fr 1.3fr;gap:10px}.field textarea{width:100%;min-height:78px;resize:vertical;background:#080808;border:1px solid #303030;border-radius:8px;padding:11px;color:white;outline:none;font:inherit;font-size:12px}.field textarea:focus{border-color:var(--blue)}.customer-notes{margin-top:12px}.message{font-size:12px;color:var(--green);min-height:16px;margin-top:10px}.message.error{color:var(--red)}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{padding:13px 15px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 5px 12px}.brand-logo{width:44px;height:44px}.nav-label,.sidebar-bottom{display:none}.nav{display:flex;overflow-x:auto}.nav button{white-space:nowrap;padding:9px 11px}.nav-icon{display:none}main{padding-top:22px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.report-columns{grid-template-columns:1fr}.report-inventory{grid-template-columns:1fr}.sales-form-grid,.customer-form-grid{grid-template-columns:1fr 1fr}.sales-stats,.customer-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.topbar{align-items:flex-start;flex-direction:column}.stats{gap:9px}.stat{padding:14px}.stat-value{font-size:22px}.form-grid,.sales-form-grid,.customer-form-grid{grid-template-columns:1fr}.panel{padding:15px}.sales-stats,.customer-stats{grid-template-columns:1fr}}
+
+/* Authentication form polish */
+.auth-card .field-label{display:block;width:100%;margin:18px 0 8px;color:#aebbd0;font-size:10px;font-weight:800;letter-spacing:1.35px;line-height:1.4}
+.auth-card .auth-step>input,.auth-card #login-fields>input,.auth-card #profile-step>input{display:block;width:100%;min-width:0;height:50px;margin:0 0 15px;padding:0 15px;border:1px solid #34445d;border-radius:11px;background:#080e18;color:#f5f7fb;font-size:14px;line-height:normal;outline:none;box-shadow:inset 0 1px 3px #0006;transition:border-color .18s,box-shadow .18s,background .18s}
+.auth-card input::placeholder{color:#68778d;opacity:1}
+.auth-card input:hover{border-color:#526b8d}
+.auth-card input:focus{border-color:#438cff;background:#0b1422;box-shadow:0 0 0 3px #438cff26,0 0 20px #438cff12}
+.auth-card .auth-step .primary,.auth-card #login-fields .primary,.auth-card #profile-step .primary{display:block;width:100%;min-height:50px;margin:8px 0 0;border-radius:11px;background:linear-gradient(105deg,#367ff0,#4b9cff);box-shadow:0 8px 22px #276fe833;font-size:13px;font-weight:800;letter-spacing:.15px}
+.auth-card .auth-step .primary:hover,.auth-card #login-fields .primary:hover,.auth-card #profile-step .primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.auth-card .auth-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;margin-top:10px;padding:7px 2px;border:0;background:transparent;color:#8dbaff;font-size:12px;font-weight:700;text-decoration:none}
+.auth-card .auth-link:hover{color:#c3dcff;text-decoration:underline}
+.auth-card .auth-actions{display:flex;justify-content:flex-start;align-items:center;gap:8px;margin-top:16px;padding-top:13px;border-top:1px solid #26364b}
+.auth-card .auth-note{min-height:0;margin-top:12px;color:#7ee0b8;font-size:12px;line-height:1.5}
+.auth-card .auth-note:empty{display:none}
+.auth-card .auth-note[style*="color"]{color:#ff8792!important}
+.auth-card #signup-code{text-align:center;letter-spacing:8px;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.auth-card .step-caption{margin:16px 0 10px}
+@media(max-width:760px){.auth-card .field-label{display:block;margin:16px 0 7px}.auth-card{padding:24px 20px}.auth-card h2{font-size:24px}}
+
+.sidebar-account{margin-top:18px;padding:14px 10px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:7px}
+.account-name{font-size:13px;font-weight:750;color:#f4f6fa;overflow-wrap:anywhere}
+.account-email{font-size:10px;color:#858b97;overflow-wrap:anywhere;line-height:1.45}
+.account-settings-button{width:100%;text-align:left;padding:9px 10px;border:1px solid #293b56;border-radius:9px;background:#0c1420;color:#9fc4ff;font-size:11px}
+.logout-button{margin-top:7px;width:100%;text-align:left;padding:10px 11px;border:1px solid #3b2428;border-radius:9px;background:#170d0f;color:#ff8b95;font-size:11px}
+.logout-button:hover{background:#261114}
+.password-field{position:relative;width:100%}
+.auth-card .password-field{margin:0 0 15px}
+.auth-card .password-field input{box-sizing:border-box;display:block;width:100%;min-width:0;height:50px;margin:0;padding:0 50px 0 15px;border:1px solid #34445d;border-radius:11px;background:#080e18;color:#f5f7fb;font-size:14px;line-height:normal;outline:none;box-shadow:inset 0 1px 3px #0006;transition:border-color .18s,box-shadow .18s,background .18s}
+.auth-card .password-field input:hover{border-color:#526b8d}
+.auth-card .password-field input:focus{border-color:#438cff;background:#0b1422;box-shadow:0 0 0 3px #438cff26,0 0 20px #438cff12}
+.settings-grid .password-field input{box-sizing:border-box;width:100%;background:#080808;border:1px solid #303030;border-radius:8px;padding:11px 46px 11px 11px;color:white;outline:none;font:inherit}
+.settings-grid .password-field input:focus{border-color:var(--blue)}
+.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;display:grid;place-items:center;padding:0;border:0;border-radius:7px;background:transparent;color:#91a7c5;cursor:pointer}
+.password-toggle:hover{background:#438cff18;color:#b9d2f5}
+.password-toggle svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.settings-grid .field.full{grid-column:1/-1}
+.settings-grid .field textarea{width:100%;min-height:90px;background:#080808;border:1px solid #303030;border-radius:8px;padding:11px;color:white;outline:none;font:inherit;font-size:12px;resize:vertical}
+.settings-grid .field textarea:focus{border-color:var(--blue)}
+.settings-code-action{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end}
+.settings-code-action .primary{margin-bottom:0}
+.danger-zone{border:1px solid #633039!important;box-shadow:0 0 0 1px #7d263022 inset}
+.danger-zone .panel-head h2{color:#ff929b}
+.danger-warning{padding:11px 13px;border:1px solid #633039;border-radius:9px;background:#210f13;color:#ffb5bb;font-size:12px;line-height:1.55}
+.danger-button{padding:11px 16px;border:1px solid #a83d49;border-radius:9px;background:linear-gradient(110deg,#8e2634,#b83242);color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.danger-button:hover{filter:brightness(1.12)}
+@media(max-width:560px){.settings-grid{grid-template-columns:1fr}.settings-grid .field.full{grid-column:auto}.sidebar-account{min-width:0}.account-email{max-width:100%}}
+</style>
+</head>
+<body>
+<section class="auth-screen" id="welcome-screen">
+ <div class="auth-wrap">
+  <div class="hero-copy">
+   <img class="hero-logo" src="/assets/Neon Rocket Launch Emblem .png" alt="BusineZ Pilot rocket logo">
+   <div class="hero-kicker">ONE WORKSPACE. EVERY BUSINESS MOVE.</div>
+   <h1>Make every<br><span style="background:linear-gradient(90deg,#6ca8ff,#4ce0bd);-webkit-background-clip:text;background-clip:text;color:transparent">move count.</span></h1>
+   <p>Bring your daily operations into focus. Track stock, record sales, manage customer relationships and understand performance — all from one streamlined business workspace.</p>
+   <div class="hero-points"><span>Inventory control</span><span>Sales tracking</span><span>Customer records</span><span>Business reports</span></div>
+   <div class="creator"><span class="creator-label">FOUNDED & CREATED BY</span><strong>V. Pavan Vigyan</strong><small>BusineZ Pilot · Business, at Your Fingertips.</small></div>
+  </div>
+  <div class="auth-card" id="auth-card">
+   <div style="color:var(--blue);font-size:10px;letter-spacing:2px;font-weight:850;margin-bottom:12px">BUSINEZ PILOT ACCESS</div>
+   <h2 id="auth-title">Create your account</h2><p id="auth-description">Start by entering your Gmail address. We'll send a verification code before asking for your profile details.</p>
+   <div id="signup-fields">
+    <div id="email-step" class="auth-step"><div class="step-caption">STEP 01 · GMAIL ADDRESS</div><label class="field-label" for="signup-email">YOUR GMAIL</label><input id="signup-email" type="email" placeholder="you@gmail.com" autocomplete="email"><button class="primary" id="send-code-button" type="button" style="width:100%" onclick="sendCode()">Send verification code</button></div>
+    <div id="otp-area" class="auth-hidden auth-step"><div class="step-caption">STEP 02 · VERIFY OWNERSHIP</div><label class="field-label" for="signup-code">6-DIGIT CODE SENT TO YOUR GMAIL</label><input id="signup-code" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code"><button class="primary" type="button" style="width:100%" onclick="verifyCode()">Verify Gmail</button><button class="auth-link" type="button" onclick="sendCode()">Resend code</button></div>
+    <div id="profile-step" class="auth-hidden auth-step"><div class="step-caption">STEP 03 · BUSINESS PROFILE</div><label class="field-label" for="signup-name">USERNAME</label><input id="signup-name" placeholder="Choose a username" maxlength="50" autocomplete="username"><label class="field-label" for="business-name">BUSINESS NAME</label><input id="business-name" placeholder="e.g. Nova Mart" maxlength="120"><label class="field-label" for="business-type">BUSINESS TYPE</label><input id="business-type" placeholder="e.g. Retail, services, food, trading" maxlength="80"><label class="field-label" for="business-description">WHAT DOES YOUR BUSINESS DEAL IN? (OPTIONAL)</label><input id="business-description" placeholder="A short description of your business" maxlength="500"><label class="field-label" for="signup-password">PASSWORD (MINIMUM 10 CHARACTERS)</label><div class="password-field"><input id="signup-password" type="password" minlength="10" placeholder="Create a strong password" autocomplete="new-password"><button class="password-toggle" type="button" onclick="togglePassword('signup-password',this)" aria-label="Show password" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><button class="primary" id="signup-button" type="button" style="width:100%" onclick="signupUser()">Create account & enter workspace</button></div>
+   </div>
+   <div id="login-fields" class="auth-hidden"><div class="step-caption">RETURNING USER</div><label class="field-label" for="login-email">GMAIL ADDRESS</label><input id="login-email" type="email" placeholder="you@gmail.com" autocomplete="email"><label class="field-label" for="login-password">PASSWORD</label><div class="password-field"><input id="login-password" type="password" placeholder="Your password" autocomplete="current-password"><button class="password-toggle" type="button" onclick="togglePassword('login-password',this)" aria-label="Show password" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><button class="primary" type="button" style="width:100%" onclick="loginUser()">Log in to BusineZ Pilot</button></div>
+   <div class="auth-note" id="auth-message" role="status" aria-live="polite"></div><div class="auth-actions"><button class="auth-link" id="switch-auth" onclick="showLogin()">Already registered? Log in</button><button class="auth-link" id="switch-signup" onclick="showSignup()" style="display:none">New here? Create an account</button></div>
+  </div>
+ </div>
+</section>
+<div class="shell auth-hidden" id="app-shell">
+<aside class="sidebar">
+  <div class="brand">
+    <img class="brand-logo" src="/assets/Neon Rocket Launch Emblem .png" alt="BusineZ Pilot rocket logo">
+    <div><div class="brand-name">BusineZ <span class="pilot">Pilot</span></div><div class="tagline">Business, at Your Fingertips.</div></div>
+  </div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-view="dashboard"><span class="nav-icon">◫</span>Dashboard</button>
+    <button data-view="inventory"><span class="nav-icon">▦</span>Inventory</button>
+    <button data-view="sales"><span class="nav-icon">↗</span>Sales</button>
+    <button data-view="customers"><span class="nav-icon">◎</span>Customers</button>
+    <button data-view="reports"><span class="nav-icon">▥</span>Reports</button>
+  </nav>
+  <div class="sidebar-account"><div class="account-name" id="sidebar-user-name">User</div><button class="account-settings-button" type="button" onclick="showView('settings')">⚙ Account Settings</button><div class="account-email" id="sidebar-user-email"></div><div class="account-email" id="sidebar-business-name"></div><button class="logout-button" onclick="logoutUser()">↪ Log out</button></div>
+</aside>
+<main>
+  <div class="topbar"><div><div class="eyebrow">CONTROL YOUR BUSINESS</div><h1 id="page-title">Dashboard</h1><div class="sub" id="page-subtitle">Your business overview, at a glance.</div></div><div class="status" id="connection-status">● Connecting</div></div>
+
+  <section class="view active" id="dashboard">
+    <div class="stats">
+      <div class="stat"><div class="stat-top">Products <span class="stat-icon">▦</span></div><div class="stat-value" id="stat-products">—</div><div class="stat-note">Products in your inventory</div></div>
+      <div class="stat"><div class="stat-top">Units in stock <span class="stat-icon" style="color:var(--blue)">◈</span></div><div class="stat-value" id="stat-units">—</div><div class="stat-note">Total available quantity</div></div>
+      <div class="stat"><div class="stat-top">Inventory value <span class="stat-icon" style="color:var(--orange)">₹</span></div><div class="stat-value" id="stat-value">—</div><div class="stat-note">Quantity × product price</div></div>
+      <div class="stat"><div class="stat-top">Low stock <span class="stat-icon" style="color:var(--red)">!</span></div><div class="stat-value" id="stat-low">—</div><div class="stat-note">Products with 5 or fewer units</div></div>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h2>Recent inventory</h2><p>Latest products saved in your inventory.</p></div><button class="primary" onclick="showView('inventory')">Manage inventory →</button></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Quantity</th><th>Unit price</th><th>Status</th></tr></thead><tbody id="recent-body"><tr><td colspan="5" class="empty">Loading inventory…</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="view" id="inventory">
+    <div class="panel">
+      <div class="panel-head"><div><h2>Inventory management</h2><p>Add and manage your products.</p></div><button class="primary" onclick="document.getElementById('product-name').focus()">＋ Add product</button></div>
+      <form id="product-form">
+        <div class="form-grid">
+          <div class="field"><label for="product-name">PRODUCT NAME</label><input id="product-name" required maxlength="120" placeholder="e.g. Laptop"></div>
+          <div class="field"><label for="product-category">CATEGORY</label><input id="product-category" maxlength="80" placeholder="Electronics"></div>
+          <div class="field"><label for="product-quantity">QUANTITY</label><input id="product-quantity" type="number" min="0" step="1" required placeholder="10"></div>
+          <div class="field"><label for="product-price">UNIT PRICE (₹)</label><input id="product-price" type="number" min="0" step="0.01" required placeholder="55000"></div>
+        </div>
+        <div class="form-actions"><button type="reset" class="secondary">Clear</button><button class="primary" type="submit" id="save-button">Save product</button></div>
+      </form>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h2>All products</h2><p id="inventory-count">Your saved products.</p></div></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Quantity</th><th>Unit price</th><th>Status</th><th>Action</th></tr></thead><tbody id="inventory-body"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="view" id="sales">
+    <div class="sales-stats">
+      <div class="sales-stat"><div class="sales-stat-label">TOTAL REVENUE</div><div class="sales-stat-value" id="sales-revenue">₹0.00</div></div>
+      <div class="sales-stat"><div class="sales-stat-label">SALES RECORDED</div><div class="sales-stat-value" id="sales-orders">0</div></div>
+      <div class="sales-stat"><div class="sales-stat-label">UNITS SOLD</div><div class="sales-stat-value" id="sales-units">0</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h2>Record a sale</h2><p>Choose an inventory product. Stock will update automatically.</p></div></div>
+      <form id="sale-form">
+        <div class="sales-form-grid">
+          <div class="field"><label for="sale-product">PRODUCT</label><select id="sale-product" required><option value="">Loading products…</option></select></div>
+          <div class="field"><label for="sale-quantity">QUANTITY</label><input id="sale-quantity" type="number" min="1" step="1" required value="1"></div>
+          <div class="field"><label for="sale-price">SELLING PRICE (₹ / UNIT)</label><input id="sale-price" type="number" min="0" step="0.01" required></div>
+          <div class="field"><label for="sale-customer">CUSTOMER (OPTIONAL)</label><input id="sale-customer" maxlength="120" placeholder="Customer name"></div>
+        </div>
+        <div class="form-actions"><button type="reset" class="secondary">Clear</button><button class="primary" type="submit" id="record-sale-button">Record sale</button></div>
+        <p id="sale-message" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h2>Sales history</h2><p>Saved transactions, newest first.</p></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Customer</th><th>Qty</th><th>Unit price</th><th>Total</th></tr></thead><tbody id="sales-body"><tr><td colspan="6" class="empty">Loading sales…</td></tr></tbody></table></div></div>
+  </section>
+  <section class="view" id="customers">
+    <div class="customer-stats">
+      <div class="customer-stat"><div class="customer-stat-label">TOTAL CUSTOMERS</div><div class="customer-stat-value" id="customer-count">0</div></div>
+      <div class="customer-stat"><div class="customer-stat-label">SALES ASSOCIATED</div><div class="customer-stat-value" id="customer-sales">0</div></div>
+      <div class="customer-stat"><div class="customer-stat-label">CUSTOMER REVENUE</div><div class="customer-stat-value" id="customer-revenue">₹0.00</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h2>Add a customer</h2><p>Save customer details and keep track of their purchases.</p></div></div>
+      <form id="customer-form">
+        <div class="customer-form-grid">
+          <div class="field"><label for="customer-name">CUSTOMER NAME</label><input id="customer-name" required maxlength="120" placeholder="Full name"></div>
+          <div class="field"><label for="customer-phone">PHONE NUMBER</label><input id="customer-phone" maxlength="40" placeholder="Phone number"></div>
+          <div class="field"><label for="customer-email">EMAIL ADDRESS</label><input id="customer-email" type="email" maxlength="160" placeholder="name@example.com"></div>
+        </div>
+        <div class="field customer-notes"><label for="customer-notes">NOTES (OPTIONAL)</label><textarea id="customer-notes" maxlength="1000" placeholder="Additional customer details"></textarea></div>
+        <div class="form-actions"><button type="reset" class="secondary">Clear</button><button class="primary" type="submit" id="save-customer-button">Save customer</button></div>
+        <div id="customer-message" class="message" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h2>Customer directory</h2><p id="customer-directory-count">Your saved customers.</p></div></div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Email</th><th>Sales</th><th>Total spent</th><th>Action</th></tr></thead><tbody id="customers-body"><tr><td colspan="6" class="empty">Loading customers…</td></tr></tbody></table></div></div>
+  </section>
+  <section class="view" id="reports">
+    <div class="customer-stats report-stats">
+      <div class="customer-stat"><div class="customer-stat-label">TOTAL REVENUE</div><div class="customer-stat-value" id="report-revenue">₹0.00</div></div>
+      <div class="customer-stat"><div class="customer-stat-label">SALES RECORDED</div><div class="customer-stat-value" id="report-sales">0</div></div>
+      <div class="customer-stat"><div class="customer-stat-label">UNITS SOLD</div><div class="customer-stat-value" id="report-units">0</div></div>
+      <div class="customer-stat"><div class="customer-stat-label">AVERAGE SALE</div><div class="customer-stat-value" id="report-average">₹0.00</div></div>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h2>Revenue overview</h2><p>Sales revenue across the last six months.</p></div><button class="secondary" onclick="loadReports()">↻ Refresh reports</button></div><div id="report-months" class="report-bars"><div class="empty">Loading reports…</div></div></div>
+    <div class="report-columns">
+      <div class="panel"><div class="panel-head"><div><h2>Best-selling products</h2><p>Ranked by units sold.</p></div></div><div id="report-products" class="report-list"><div class="empty">Loading…</div></div></div>
+      <div class="panel"><div class="panel-head"><div><h2>Top customers</h2><p>Ranked by total spending.</p></div></div><div id="report-customers" class="report-list"><div class="empty">Loading…</div></div></div>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h2>Current inventory snapshot</h2><p>Current stock position, not historical inventory.</p></div></div><div class="report-inventory"><div><span>Products</span><strong id="report-products-count">0</strong></div><div><span>Units in stock</span><strong id="report-stock">0</strong></div><div><span>Inventory value</span><strong id="report-inventory-value">₹0.00</strong></div></div></div>
+    <p id="report-message" class="message" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="view" id="settings">
+    <div class="panel">
+      <div class="panel-head"><div><h2>Account profile</h2><p>Update your personal and business information.</p></div></div>
+      <form id="account-profile-form" onsubmit="saveAccountProfile(event)">
+        <div class="settings-grid">
+          <div class="field"><label for="settings-username">USERNAME</label><input id="settings-username" required minlength="2" maxlength="50"></div>
+          <div class="field"><label for="settings-business-name">BUSINESS NAME</label><input id="settings-business-name" required minlength="2" maxlength="120"></div>
+          <div class="field"><label for="settings-business-type">BUSINESS TYPE</label><input id="settings-business-type" required minlength="2" maxlength="80"></div>
+          <div class="field full"><label for="settings-business-description">BUSINESS DESCRIPTION</label><textarea id="settings-business-description" maxlength="500" placeholder="Describe what your business does"></textarea></div>
+        </div>
+        <div class="form-actions"><button class="primary" type="submit">Save profile</button></div>
+      </form>
+      <p class="message" id="profile-settings-message" role="status"></p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h2>Change Gmail address</h2><p>A verification code will be sent to your new Gmail address.</p></div></div>
+      <div class="settings-grid">
+        <div class="field"><label for="settings-current-email">CURRENT GMAIL</label><input id="settings-current-email" readonly></div>
+        <div class="field"><label for="settings-new-email">NEW GMAIL ADDRESS</label><input id="settings-new-email" type="email" placeholder="newaddress@gmail.com"></div>
+      </div>
+      <div class="form-actions"><button class="secondary" type="button" onclick="sendAccountEmailCode()">Send verification code</button></div>
+      <div id="email-verify-area" class="settings-grid auth-hidden">
+        <div class="field"><label for="settings-email-code">6-DIGIT VERIFICATION CODE</label><input id="settings-email-code" inputmode="numeric" maxlength="6" placeholder="000000"></div>
+        <div class="field settings-code-action"><label>&nbsp;</label><button class="primary" type="button" onclick="verifyAccountEmailCode()">Verify and update Gmail</button></div>
+      </div>
+      <p class="message" id="email-settings-message" role="status"></p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h2>Change password</h2><p>Use your current password to set a new one (minimum 10 characters).</p></div></div>
+      <div class="settings-grid">
+        <div class="field"><label for="settings-current-password">CURRENT PASSWORD</label><div class="password-field"><input id="settings-current-password" type="password" autocomplete="current-password"><button class="password-toggle" type="button" onclick="togglePassword('settings-current-password',this)" aria-label="Show password" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+        <div class="field"><label for="settings-new-password">NEW PASSWORD</label><div class="password-field"><input id="settings-new-password" type="password" minlength="10" autocomplete="new-password"><button class="password-toggle" type="button" onclick="togglePassword('settings-new-password',this)" aria-label="Show password" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+      </div>
+      <div class="form-actions"><button class="primary" type="button" onclick="saveAccountPassword()">Update password</button></div>
+      <p class="message" id="password-settings-message" role="status"></p>
+    </div>
+    <div class="panel danger-zone">
+      <div class="panel-head"><div><h2>Delete account</h2><p>Permanently delete your BusineZ Pilot account and the business records owned by it.</p></div></div>
+      <p class="danger-warning">This action cannot be undone. Your products, customers, sales history, profile and login will be deleted.</p>
+      <div class="settings-grid">
+        <div class="field full"><label for="delete-account-password">CONFIRM YOUR CURRENT PASSWORD</label><div class="password-field"><input id="delete-account-password" type="password" autocomplete="current-password" placeholder="Enter your current password"><button class="password-toggle" type="button" onclick="togglePassword('delete-account-password',this)" aria-label="Show password" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+      </div>
+      <div class="form-actions"><button class="danger-button" type="button" onclick="deleteAccount()">Permanently delete account</button></div>
+      <p class="message" id="delete-account-message" role="status"></p>
+    </div>
+  </section>
+</main>
+</div>
+<script>
+const API="/api";
+let verifiedGmail=""; let currentUser=null;
+function authMessage(t,error=false){const el=document.getElementById("auth-message");el.textContent=t;el.classList.toggle("error",error)}
+function showLogin(){document.getElementById("signup-fields").classList.add("auth-hidden");document.getElementById("login-fields").classList.remove("auth-hidden");document.getElementById("auth-title").textContent="Welcome back";document.getElementById("auth-description").textContent="Log in with your verified Gmail and password.";document.getElementById("switch-auth").style.display="none";document.getElementById("switch-signup").style.display="inline-block";authMessage("")}
+function showSignup(){document.getElementById("signup-fields").classList.remove("auth-hidden");document.getElementById("login-fields").classList.add("auth-hidden");document.getElementById("auth-title").textContent="Create your account";document.getElementById("auth-description").textContent="Gmail verification comes first. Your profile details unlock only after verification.";document.getElementById("email-step").classList.remove("auth-hidden");document.getElementById("otp-area").classList.add("auth-hidden");document.getElementById("profile-step").classList.add("auth-hidden");verifiedGmail="";document.getElementById("switch-auth").style.display="inline-block";document.getElementById("switch-signup").style.display="none";authMessage("")}
+async function authRequest(path,payload={}){const r=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(payload)});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.detail||"Request failed");return d}
+async function sendCode(){const email=document.getElementById("signup-email").value.trim().toLowerCase();try{if(!/^[a-z0-9][a-z0-9._%+-]*@gmail\.com$/.test(email)||email.split("@")[0].includes(".."))throw Error("Enter a valid Gmail address ending in @gmail.com.");verifiedGmail="";document.getElementById("profile-step").classList.add("auth-hidden");await authRequest("/auth/send-code",{email});document.getElementById("otp-area").classList.remove("auth-hidden");authMessage("Verification code sent. Check your Gmail inbox and Spam folder.")}catch(e){authMessage(e.message,true)}}
+async function verifyCode(){const email=document.getElementById("signup-email").value.trim().toLowerCase(),code=document.getElementById("signup-code").value.trim();try{await authRequest("/auth/verify-code",{email,code});verifiedGmail=email;document.getElementById("email-step").classList.add("auth-hidden");document.getElementById("otp-area").classList.add("auth-hidden");document.getElementById("profile-step").classList.remove("auth-hidden");document.getElementById("auth-description").textContent="Gmail verified. Now create your username and business profile.";authMessage("Gmail verified successfully. Continue with your profile.")}catch(e){authMessage(e.message,true)}}
+async function signupUser(){const name=document.getElementById("signup-name").value.trim(),email=document.getElementById("signup-email").value.trim().toLowerCase(),password=document.getElementById("signup-password").value,business_name=document.getElementById("business-name").value.trim(),business_type=document.getElementById("business-type").value.trim(),business_description=document.getElementById("business-description").value.trim();if(!verifiedGmail||verifiedGmail!==email){authMessage("Verify this Gmail address before creating your profile.",true);return}try{const u=await authRequest("/auth/signup",{name,email,password,business_name,business_type,business_description});enterApp(u)}catch(e){authMessage(e.message,true)}}
+async function loginUser(){const email=document.getElementById("login-email").value.trim().toLowerCase(),password=document.getElementById("login-password").value;try{const u=await authRequest("/auth/login",{email,password});enterApp(u)}catch(e){authMessage(e.message,true)}}
+function enterApp(u){currentUser=u;document.getElementById("welcome-screen").classList.add("auth-hidden");document.getElementById("app-shell").classList.remove("auth-hidden");document.getElementById("sidebar-user-name").textContent=u.name||"User";document.getElementById("sidebar-user-email").textContent=u.email||"";document.getElementById("sidebar-business-name").textContent=u.business_name?"Business · "+u.business_name:"";loadDashboard()}
+async function logoutUser(){try{await authRequest("/auth/logout")}finally{currentUser=null;document.getElementById("app-shell").classList.add("auth-hidden");document.getElementById("welcome-screen").classList.remove("auth-hidden");showLogin()}}
+async function restoreSession(){try{const r=await fetch(API+"/auth/me",{credentials:"same-origin"});if(r.ok)enterApp(await r.json())}catch(e){}}
+document.addEventListener("DOMContentLoaded",restoreSession);
+const titles={dashboard:["Dashboard","Your business overview, at a glance."],inventory:["Inventory","Track products, quantities and stock value."],sales:["Sales","Monitor business sales."],customers:["Customers","Manage your customer relationships."],reports:["Reports","Understand your business performance."],settings:["Account Settings","Manage your profile, Gmail address and password."]};
+function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));document.getElementById("page-title").textContent=titles[name][0];document.getElementById("page-subtitle").textContent=titles[name][1];if(name==="inventory")loadProducts();if(name==="sales")loadSales();if(name==="customers")loadCustomers();if(name==="reports")loadReports();if(name==="settings")loadAccountSettings()}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function money(v){return new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(v||0)}
+function safe(v){if(v&&typeof v==="object"){v=typeof v.name==="string"?v.name:typeof v.label==="string"?v.label:typeof v.title==="string"?v.title:""}return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function stockBadge(q){return q<=5?'<span class="pill low">Low stock</span>':'<span class="pill">In stock</span>'}
+async function request(path,options={}){const response=await fetch(API+path,{credentials:"same-origin",headers:{"Content-Type":"application/json"},...options});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.detail||"Request failed");return data}
+function setConnection(ok){const el=document.getElementById("connection-status");el.textContent=ok?"● Connected":"● Offline";el.classList.toggle("offline",!ok)}
+async function loadDashboard(){try{const [s,p]=await Promise.all([request("/dashboard"),request("/products")]);setConnection(true);document.getElementById("stat-products").textContent=s.product_count;document.getElementById("stat-units").textContent=s.units_in_stock;document.getElementById("stat-value").textContent=new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",notation:"compact",maximumFractionDigits:2}).format(s.inventory_value||0);document.getElementById("stat-low").textContent=s.low_stock_count;const recent=p.slice(0,5);document.getElementById("recent-body").innerHTML=recent.length?recent.map(x=>`<tr><td><strong>${safe(x.name)}</strong></td><td>${safe(x.category||"—")}</td><td>${x.quantity}</td><td>${money(x.price)}</td><td>${stockBadge(x.quantity)}</td></tr>`).join(""):'<tr><td colspan="5" class="empty">No products yet. Add your first product in Inventory.</td></tr>'}catch(e){setConnection(false);console.error(e)}}
+async function loadProducts(){try{const p=await request("/products");setConnection(true);document.getElementById("inventory-count").textContent=`${p.length} product${p.length===1?"":"s"} saved`;document.getElementById("inventory-body").innerHTML=p.length?p.map(x=>`<tr><td><strong>${safe(x.name)}</strong></td><td>${safe(x.category||"—")}</td><td>${x.quantity}</td><td>${money(x.price)}</td><td>${stockBadge(x.quantity)}</td><td><button class="delete" onclick="deleteProduct(${x.id})">Delete</button></td></tr>`).join(""):'<tr><td colspan="6" class="empty">Your inventory is empty. Add a product above.</td></tr>';await loadDashboard()}catch(e){setConnection(false);alert("Could not load products: "+e.message)}}
+document.getElementById("product-form").addEventListener("submit",async e=>{e.preventDefault();const b=document.getElementById("save-button");b.disabled=true;b.textContent="Saving…";const payload={name:document.getElementById("product-name").value.trim(),category:document.getElementById("product-category").value.trim(),quantity:Number(document.getElementById("product-quantity").value),price:Number(document.getElementById("product-price").value)};try{await request("/products",{method:"POST",body:JSON.stringify(payload)});e.target.reset();await loadProducts()}catch(err){alert("Could not save product: "+err.message)}finally{b.disabled=false;b.textContent="Save product"}});
+async function deleteProduct(id){if(!confirm("Delete this product from your inventory?"))return;try{await request("/products/"+id,{method:"DELETE"});await loadProducts()}catch(e){alert("Could not delete product: "+e.message)}}
+
+let availableProducts=[];
+function updateSalePrice(){const selected=availableProducts.find(p=>p.id===Number(document.getElementById("sale-product").value));const price=document.getElementById("sale-price");const qty=document.getElementById("sale-quantity");if(selected){price.value=Number(selected.price).toFixed(2);qty.max=selected.quantity;qty.value=selected.quantity>0?1:0;document.getElementById("sale-message").textContent=`Available stock: ${selected.quantity}`;}else{price.value="";qty.removeAttribute("max");document.getElementById("sale-message").textContent=""}}
+async function loadSaleProducts(){availableProducts=await request("/products");const select=document.getElementById("sale-product");const previous=select.value;select.innerHTML='<option value="">Select a product</option>'+availableProducts.map(p=>`<option value="${p.id}" ${p.quantity<1?'disabled':''}>${safe(p.name)} — ${p.quantity} available</option>`).join("");if(availableProducts.some(p=>String(p.id)===previous&&p.quantity>0))select.value=previous;else{const first=availableProducts.find(p=>p.quantity>0);if(first)select.value=String(first.id)}updateSalePrice()}
+async function loadSales(){try{const [summary,sales]=await Promise.all([request("/sales/summary"),request("/sales")]);setConnection(true);document.getElementById("sales-revenue").textContent=money(summary.total_revenue);document.getElementById("sales-orders").textContent=summary.order_count;document.getElementById("sales-units").textContent=summary.units_sold;document.getElementById("sales-body").innerHTML=sales.length?sales.map(s=>`<tr><td>${new Date(s.sold_at).toLocaleString("en-IN")}</td><td><strong>${safe(s.product_name)}</strong></td><td>${safe(s.customer_name||"—")}</td><td>${s.quantity}</td><td>${money(s.unit_price)}</td><td><strong>${money(s.total)}</strong></td></tr>`).join(""):'<tr><td colspan="6" class="empty">No sales recorded yet.</td></tr>';await loadSaleProducts()}catch(e){setConnection(false);document.getElementById("sales-body").innerHTML=`<tr><td colspan="6" class="empty">Could not load sales: ${safe(e.message)}</td></tr>`}}
+document.getElementById("sale-product").addEventListener("change",updateSalePrice);
+document.getElementById("sale-form").addEventListener("submit",async e=>{e.preventDefault();const button=document.getElementById("record-sale-button");const message=document.getElementById("sale-message");const payload={product_id:Number(document.getElementById("sale-product").value),quantity:Number(document.getElementById("sale-quantity").value),unit_price:Number(document.getElementById("sale-price").value),customer_name:document.getElementById("sale-customer").value.trim()};button.disabled=true;button.textContent="Recording…";message.textContent="";try{const result=await request("/sales",{method:"POST",body:JSON.stringify(payload)});message.textContent=`${result.message}. Remaining stock: ${result.remaining_stock}.`;document.getElementById("sale-customer").value="";await Promise.all([loadSales(),loadProducts()])}catch(err){message.textContent=err.message}finally{button.disabled=false;button.textContent="Record sale"}});
+
+async function loadCustomers(){
+  try{
+    const customers=await request("/customers");setConnection(true);
+    document.getElementById("customer-count").textContent=customers.length;
+    document.getElementById("customer-sales").textContent=customers.reduce((n,c)=>n+Number(c.sales_count||0),0);
+    document.getElementById("customer-revenue").textContent=money(customers.reduce((n,c)=>n+Number(c.total_spent||0),0));
+    document.getElementById("customer-directory-count").textContent=`${customers.length} customer${customers.length===1?"":"s"} saved`;
+    document.getElementById("customers-body").innerHTML=customers.length?customers.map(c=>`<tr><td><strong>${safe(c.name)}</strong></td><td>${safe(c.phone||"—")}</td><td>${safe(c.email||"—")}</td><td>${c.sales_count}</td><td>${money(c.total_spent)}</td><td><button class="delete" onclick="deleteCustomer(${c.id})">Delete</button></td></tr>`).join(""):'<tr><td colspan="6" class="empty">No customers yet. Add your first customer above.</td></tr>';
+  }catch(e){setConnection(false);document.getElementById("customers-body").innerHTML=`<tr><td colspan="6" class="empty">Could not load customers: ${safe(e.message)}</td></tr>`}
+}
+document.getElementById("customer-form").addEventListener("submit",async e=>{
+  e.preventDefault();const button=document.getElementById("save-customer-button");const message=document.getElementById("customer-message");
+  const payload={name:document.getElementById("customer-name").value.trim(),phone:document.getElementById("customer-phone").value.trim(),email:document.getElementById("customer-email").value.trim(),notes:document.getElementById("customer-notes").value.trim()};
+  button.disabled=true;button.textContent="Saving…";message.textContent="";message.classList.remove("error");
+  try{await request("/customers",{method:"POST",body:JSON.stringify(payload)});e.target.reset();message.textContent="Customer saved successfully.";await loadCustomers()}
+  catch(err){message.textContent=err.message;message.classList.add("error")}
+  finally{button.disabled=false;button.textContent="Save customer"}
+});
+async function deleteCustomer(id){
+  if(!confirm("Delete this customer record? Existing sales history will remain."))return;
+  try{await request("/customers/"+id,{method:"DELETE"});await loadCustomers()}
+  catch(e){alert("Could not delete customer: "+e.message)}
+}
+
+
+async function loadReports(){
+  const message=document.getElementById("report-message");
+  try{
+    const r=await request("/reports");setConnection(true);message.textContent="";
+    document.getElementById("report-revenue").textContent=money(r.summary.total_revenue);
+    document.getElementById("report-sales").textContent=r.summary.sales_count;
+    document.getElementById("report-units").textContent=r.summary.units_sold;
+    document.getElementById("report-average").textContent=money(r.summary.average_sale);
+    const months=r.monthly_revenue||[], max=Math.max(1,...months.map(x=>Number(x.revenue)||0));
+    document.getElementById("report-months").innerHTML=months.length?months.map(x=>{const d=new Date(x.month+"-01T00:00:00");const label=d.toLocaleDateString("en-IN",{month:"short",year:"2-digit"});const width=Math.max(1,(Number(x.revenue)/max)*100);return `<div class="report-bar-row"><span>${label}</span><div class="report-bar-track"><div class="report-bar-fill" style="width:${width}%"></div></div><span class="report-bar-value">${money(x.revenue)}</span></div>`}).join(""):'<div class="empty">No sales recorded in the last six months.</div>';
+    document.getElementById("report-products").innerHTML=r.best_products.length?r.best_products.map((x,i)=>`<div class="report-list-item"><div><strong>${i+1}. ${safe(x.name)}</strong><small>${x.units_sold} units sold</small></div><div class="report-list-value">${money(x.revenue)}</div></div>`).join(""):'<div class="empty">No product sales yet.</div>';
+    document.getElementById("report-customers").innerHTML=r.top_customers.length?r.top_customers.map((x,i)=>`<div class="report-list-item"><div><strong>${i+1}. ${safe(x.name)}</strong><small>${x.sales_count} sales</small></div><div class="report-list-value">${money(x.total_spent)}</div></div>`).join(""):'<div class="empty">No named customer sales yet.</div>';
+    document.getElementById("report-products-count").textContent=r.inventory.product_count;
+    document.getElementById("report-stock").textContent=r.inventory.units_in_stock;
+    document.getElementById("report-inventory-value").textContent=money(r.inventory.inventory_value);
+  }catch(e){setConnection(false);message.textContent="Could not load reports: "+e.message}
+}
+
+// Dashboard data is loaded only after a valid session is restored or created.
+
+function togglePassword(id,button){const input=document.getElementById(id);if(!input||!button)return;const show=input.type==="password";input.type=show?"text":"password";const label=show?"Hide password":"Show password";button.setAttribute("aria-label",label);button.setAttribute("title",label);button.innerHTML=show?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0112 5c6.5 0 10 7 10 7a15.8 15.8 0 01-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7c1.2 0 2.3-.2 3.3-.6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>'}
+async function loadAccountSettings(){try{const u=await request("/account");currentUser=u;document.getElementById("settings-username").value=u.name||"";document.getElementById("settings-business-name").value=u.business_name||"";document.getElementById("settings-business-type").value=u.business_type||"";document.getElementById("settings-business-description").value=u.business_description||"";document.getElementById("settings-current-email").value=u.email||"";document.getElementById("sidebar-user-name").textContent=u.name||"User";document.getElementById("sidebar-user-email").textContent=u.email||"";document.getElementById("sidebar-business-name").textContent=u.business_name?"Business · "+u.business_name:""}catch(e){document.getElementById("profile-settings-message").textContent=e.message;document.getElementById("profile-settings-message").classList.add("error")}}
+async function saveAccountProfile(event){event.preventDefault();const message=document.getElementById("profile-settings-message");message.classList.remove("error");try{const u=await request("/account/profile",{method:"PATCH",body:JSON.stringify({name:document.getElementById("settings-username").value.trim(),business_name:document.getElementById("settings-business-name").value.trim(),business_type:document.getElementById("settings-business-type").value.trim(),business_description:document.getElementById("settings-business-description").value.trim()})});currentUser=u;document.getElementById("sidebar-user-name").textContent=u.name;document.getElementById("sidebar-business-name").textContent=u.business_name?"Business · "+u.business_name:"";message.textContent="Profile saved successfully."}catch(e){message.textContent=e.message;message.classList.add("error")}}
+async function sendAccountEmailCode(){const email=document.getElementById("settings-new-email").value.trim().toLowerCase(),message=document.getElementById("email-settings-message");message.classList.remove("error");try{await request("/account/email/send-code",{method:"POST",body:JSON.stringify({email})});document.getElementById("email-verify-area").classList.remove("auth-hidden");message.textContent="Verification code sent to "+email+". Check your inbox and Spam folder."}catch(e){message.textContent=e.message;message.classList.add("error")}}
+async function verifyAccountEmailCode(){const email=document.getElementById("settings-new-email").value.trim().toLowerCase(),code=document.getElementById("settings-email-code").value.trim(),message=document.getElementById("email-settings-message");message.classList.remove("error");try{const u=await request("/account/email/verify-code",{method:"POST",body:JSON.stringify({email,code})});currentUser=u;document.getElementById("settings-current-email").value=u.email;document.getElementById("sidebar-user-email").textContent=u.email;document.getElementById("settings-new-email").value="";document.getElementById("settings-email-code").value="";document.getElementById("email-verify-area").classList.add("auth-hidden");message.textContent="Gmail address updated successfully."}catch(e){message.textContent=e.message;message.classList.add("error")}}
+async function deleteAccount(){const password=document.getElementById("delete-account-password").value,message=document.getElementById("delete-account-message");message.classList.remove("error");if(!password){message.textContent="Enter your current password to continue.";message.classList.add("error");return}if(!confirm("Permanently delete your BusineZ Pilot account and all business records owned by it? This cannot be undone."))return;try{await request("/account/delete",{method:"POST",body:JSON.stringify({password})});currentUser=null;document.getElementById("app-shell").classList.add("auth-hidden");document.getElementById("welcome-screen").classList.remove("auth-hidden");showLogin();authMessage("Your account and its business records have been permanently deleted.")}catch(e){message.textContent=e.message;message.classList.add("error")}}
+async function saveAccountPassword(){const message=document.getElementById("password-settings-message");message.classList.remove("error");try{await request("/account/password",{method:"POST",body:JSON.stringify({current_password:document.getElementById("settings-current-password").value,new_password:document.getElementById("settings-new-password").value})});document.getElementById("settings-current-password").value="";document.getElementById("settings-new-password").value="";message.textContent="Password updated successfully."}catch(e){message.textContent=e.message;message.classList.add("error")}}
+</script>
+</body>
+</html>
